@@ -1,0 +1,149 @@
+Login
+1. index.php-> recibe la accion de la URL
+2. indes.php-> carga Controladores/login.php.
+3. Controladores/login.php-> incluye vistas/login y formulario vacio
+3. Controladores/login.php → recibe datos y llama a clase login, la conexion le llega de connect 
+4. Modelos/clase login.php → comprobarUsuario() 
+6. Controladores/login.php → recibe datos del usuario
+7. Si son correctas, guarda el nombre y el rol en $_SESSION y redirige a index menu
+8. Si son incorrectas, muestra el mensaje de error y vuelve a enseñar el formulario de Vistas/login.
+
+
+Listar Productos
+1. index.php → recibe la acción de la URL. Si no recibe ninguna, asigna menu por defecto.
+2. index.php → carga Controladores/menu.php.
+3. Controladores/menu.php → llama a clase producto, la conexion le llega de connect 
+4. Modelos/clase productos.php → seleccionarProductos() 
+6. Controladores/menu.php → recibe la consulta e  incluye Vistas/menu.php.
+7. Vistas/menu.php → recibe los productos y los muestra.
+
+Editar productos->2 controladores diferentes
+cargar formulario
+0. Vistas/menu envia idprod  a index
+1. index.php:carga Controladores/editarproducto.php
+2. Controladores/editarproducto.php: recibe el idprod y llama a clase producto.
+3. Modelos/productos.php: ejecuta obteneridprod(), que busca el producto mediante su idprod y devuelve sus datos al controlador.
+4. Controladores/editarproducto.php: recibe los datos y los pasa a Vistas/editarproducto.php
+5. Vistas/editarproducto.php envía los datos a index.
+guardar cambios
+6. Controlador productos.php: recibe los datos y llama a clase producto  ejecuta el UPDATE y guarda en la base de datos.
+7. Controlador productos.php: recibe el resultado, llama a clase producto que ejecuta listarproductos() e incluye a Vistas/productos. 
+
+Insertar producto
+1. Vistas/menu.php: envía la acción a index.php.
+2. index.php:carga Controladores/menu.php.
+3. Controladores/menu.php: carga Vistas/insertarproducto.php.
+4. Vistas/insertarproducto.php: muestra el formulario vacio para introducir datos 
+5. Vistas/inserproducto.php: envía a index.
+6. index.php: vuelve a cargar Controladores/menu.php.
+7. Controladores/menu.php: recoge los datos y llama a clase producto .
+8. Modelos/productos.php: ejecuta el INSERT y devuelve el resultado.
+9. Controladores/menu.php: recibe el resultado y llama a clase producto y ejecuta listarproductos().
+10. Controladores/menu.php: incluye Vistas/menu.php.
+11. Vistas/menu.php: muestra el listado de productos 
+
+Eliminar producto
+0.Vistas/menu.php → el botón Eliminar envía el idprod
+1. index.php: carga Controladores/menu.php y recibe idprod
+2. Controladores/menu.php: recibe idprod y llama a la clase producto
+3. Modelos/productos.php: ejecuta eliminarproducto() y devuelve el resultado al controlador.
+4. Controladores/menu.php: recibe el resultado y llama a la clase producto y ejecuta listarproductos() e incluye Vistas/menu.php.
+5. Vistas/menu.php: muestra productos
+
+Listar Ventas
+1. Vistas/menu.php →El formulario envía idProd y va a index.php.
+2. index.php → carga Controladores/ventas.php.
+3. Controladores/ventas.php → recoge el idProd seleccionado y llama a la clase venta.
+4. Modelos/ventas.php → listarventas().
+5. Controladores/ventas.php → recibe el resultado
+6. Controladores/ventas.php → incluye Vistas/ventas.php.
+7. Vistas/ventas.php → muestra los resultados
+
+Editar ventas->2 controladores diferentes
+cargar formulario
+0. Vistas/ventas envia idventa  a index
+1. index.php:carga Controladores/editarVenta.php
+2. Controladores/editarVenta.php: recibe el idventa y llama a clase venta.
+3. Modelos/ventas.php: ejecuta obteneridVenta(), que busca la venta mediante su idventa y devuelve sus datos al controlador.
+4. Controladores/editarVenta.php: recibe los datos y los pasa a Vistas/editarVenta.php
+5. Vistas/editarVenta.php envía los datos a index.
+guardar cambios
+6. Controlador ventas.php: recibe los datos y llama a clase venta  ejecuta el UPDATE y guarda en la base de datos.
+7. Controlador ventas.php: recibe el resultado, llama a clase venta que ejecuta listarventas() e incluye a Vistas/ventas. 
+
+Insertar ventas
+1. Vistas/ventas.php: envía la acción a index.php.
+2. index.php:carga Controladores/ventas.php.
+3. Controladores/ventas.php: carga Vistas/insertarventa.php.
+4. Vistas/insertarventa.php: muestra el formulario vacio para introducir datos 
+5. Vistas/insertarventa.php: envía a index.
+6. index.php: vuelve a cargar Controladores/ventas.php.
+7. Controladores/ventas.php: recoge los datos y llama a clase venta .
+8. Modelos/ventas.php: ejecuta el INSERT y devuelve el resultado.
+9. Controladores/ventas.php: recibe el resultado y llama a clase venta y ejecuta listarventas().
+10. Controladores/ventas.php: incluye Vistas/ventas.php.
+11. Vistas/ventas.php: muestra el listado de ventas 
+
+Eliminar venta
+0.Vistas/ventas.php → el botón Eliminar envía el idventa
+1. index.php: carga Controladores/ventas.php y recibe idventa
+2. Controladores/ventas.php: recibe el idventa y llama a la clase venta
+3. Modelos/ventas.php: ejecuta eliminarventa() y devuelve el resultado al controlador.
+4. Controladores/ventas.php: recibe el resultado y llama a la clase venta y ejecuta listarventas() e incluye Vistas/ventas.php.
+5. Vistas/ventas.php: muestra ventas
+
+
+
+Listar Clientes
+1. Vistas/ventas.php → El enlace envía a index.php.
+2. index.php → carga Controladores/clientes.php.
+3. Controladores/clientes.php → llama a clase cliente.
+4. Modelos/clientes.php → ejecuta listarClientes().
+5. Controladores/clientes.php → recibe el resultado .
+6. Controladores/clientes.php → incluye Vistas/clientes.php.
+7. Vistas/clientes.php → muestra los clientes con sus botones. El boton editar envia dni
+
+
+Editar cliente-> 2 controladores diferentes
+cargar formulario
+0. Vistas/clientes envia datos a index
+1. index.php:carga Controladores/editarCliente.php.
+2. Controladores/editarCliente.php: recibe el DNI y llama a clase cliente.
+3. Modelos/clientes.php: ejecuta obtenerCliente(), que busca al cliente mediante su DNI y devuelve sus datos al controlador.
+4. Controladores/editarCliente.php: recibe los datos y los pasa a Vistas/editarCliente.php
+5. Vistas/editarCliente.php envía los datos a index.
+guardar cambios
+6. Controlador clientes.php: recibe los datos y llama a clase cliente  ejecuta el UPDATE y guarda en la base de datos.
+7. Controlador clientes.php: recibe el resultado, llama a clse cliente que ejecuta listarclientes() e incluye a Vistas/clientes. 
+
+Eliminar cliente
+0.Vistas/clientes.php → el botón Eliminar envía el dni
+1. index.php: carga Controladores/clientes.php y recibe dni
+2. Controladores/Clientes.php: recibe dni y llama a la clase cliente
+3. Modelos/clientes.php: ejecuta eliminarcliente() y devuelve el resultado al controlador.
+4. Controladores/clientes.php: recibe el resultado y llama a la clase cliente y ejecuta listarClientes() e incluye Vistas/clientes.php.
+5. Vistas/clientes.php: muestra clientes
+
+Insertar cliente
+1. Vistas/clientes.php: envía la acción a index.php.
+2. index.php:carga Controladores/clientes.php.
+3. Controladores/clientes.php: carga Vistas/insertarCliente.php.
+4. Vistas/insertarCliente.php: muestra el formulario vacio para introducir datos
+5. Vistas/insertarCliente.php: envía a index.
+6. index.php: vuelve a cargar Controladores/clientes.php.
+7. Controladores/clientes.php: recoge los datos y llama a clase cliente .
+8. Modelos/clientes.php: ejecuta el INSERT y devuelve el resultado.
+9. Controladores/clientes.php: recibe el resultado y llama a clase cliente y ejecuta listarclientes().
+10. Controladores/clientes.php: incluye Vistas/clientes.php.
+11. Vistas/clientes.php: muestra el listado de clientes
+
+
+/*
+FLUJO DE LA APLICACIÓN:
+
+1. El usuario selecciona una opción mediante un enlace o formulario en la vista.
+2. La vista envía la acción a index.php mediante GET o POST.
+3. index.php recoge la acción con $_GET o $_POST.
+4. Según la acción recibida, se selecciona el controlador correspondiente mediante el array $rutas.
+5. El controlador ejecuta las operaciones necesarias y carga la vista correspondiente.
+*/

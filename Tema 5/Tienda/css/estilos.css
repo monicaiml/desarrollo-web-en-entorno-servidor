@@ -1,0 +1,101 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5effa;
+    color: #333;
+    margin: 20px;
+}
+
+h1, h2 {
+    color: #713b99;
+    text-align: center;
+}
+
+main {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* TABLAS */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th {
+    background-color: #8246af;
+    color: white;
+}
+
+td, th {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f2fc;
+}
+
+/* BOTONES */
+button {
+    background-color: #8246af;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #713b99;
+}
+
+/* ACCIONES */
+.acciones {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.acciones form {
+    display: flex;
+    margin: 0;
+}
+
+/* FORMULARIOS */
+main > form {
+    margin: 20px 0;
+}
+
+main form div {
+    margin-bottom: 15px;
+}
+
+label {
+    display: inline-block;
+    width: 100px;
+    margin-right: 10px;
+    color: #713b99;
+    font-weight: bold;
+}
+
+input, select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* MENSAJES */
+.mensaje {
+    text-align: center;
+    color: #713b99;
+    font-weight: bold;
+    margin: 15px;
+}
+

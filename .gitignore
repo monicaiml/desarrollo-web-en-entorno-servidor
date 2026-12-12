@@ -1,0 +1,10 @@
+# Archivos que no quiero subir a GitHub
+/respaldo-mysql-antes-tema5.sql
+/Tema 3/index-local.html
+/Tema 4/index-local.html
+/Tema 4/Plantillas/
+/Tema 5/index-local.html
+
+# Proteger credenciales de la base de datos
+**/config.local.php
+/Tema 5/Tienda/usuario_basededatos.txt
